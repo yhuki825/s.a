@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>s.a | ウェブコンテンツ制作</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif JP"', 'serif'],
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: {
+                            50:  '#f8f6f1',
+                            100: '#f0ece0',
+                            200: '#e2d9c6',
+                            300: '#cfc0a0',
+                            400: '#b89f76',
+                            500: '#a08050',
+                            600: '#876840',
+                            700: '#6a5032',
+                            800: '#4e3b26',
+                            900: '#33261a',
+                            950: '#1c1510',
+                        }
+                    },
+                    animation: {
+                        'fade-up':    'fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'fade-in':    'fadeIn 1.2s ease forwards',
+                        'slow-zoom':  'slowZoom 24s ease-in-out infinite alternate',
+                        'line-grow':  'lineGrow 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%':   { opacity: '0', transform: 'translateY(50px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%':   { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slowZoom: {
+                            '0%':   { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        lineGrow: {
+                            '0%':   { width: '0' },
+                            '100%': { width: '100%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --cream: #f8f6f1;
+            --ink-dark: #1c1510;
+        }
+
+        * { -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--cream);
+            color: #2e2820;
+            overflow-x: hidden;
+        }
+
+        /* ── Typography ── */
+        .font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .font-serif   { font-family: 'Noto Serif JP', serif; }
+
+        /* ── Reveal animation ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Decorative horizontal rule ── */
+        .deco-line {
+            display: block;
+            width: 48px;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.4;
+        }
+
+        /* ── Section label ── */
+        .section-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ── Gradient text ── */
+        .gradient-text {
+            background: linear-gradient(135deg, #a08050 0%, #6a5032 60%, #33261a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Noise texture overlay ── */
+        .noise::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Hero ── */
+        .hero-bg {
+            background: linear-gradient(160deg, #f0ece0 0%, #f8f6f1 50%, #e8e0d0 100%);
+        }
+
+        /* ── Service card hover line ── */
+        .service-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a08050, #6a5032);
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover::after { width: 100%; }
+
+        /* ── Process connector line ── */
+        .process-connector {
+            position: absolute;
+            top: 20px;
+            left: calc(100% - 1px);
+            width: calc(100% - 0px);
+            height: 1px;
+            background: linear-gradient(90deg, #cfc0a0, transparent);
+            z-index: 0;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: #cfc0a0; border-radius: 3px; }
+
+        /* ── Selection ── */
+        ::selection { background: #e2d9c6; color: #33261a; }
+
+        /* ── Mobile nav link underline ── */
+        .mobile-nav-link {
+            position: relative;
+            display: inline-block;
+        }
+        .mobile-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #f0ece0;
+            transition: width 0.3s ease;
+        }
+        .mobile-nav-link:hover::after { width: 100%; }
+
+        /* ── Strength number ── */
+        .strength-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            line-height: 1;
+            color: #e2d9c6;
+            position: absolute;
+            top: -1rem;
+            left: -0.5rem;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ── Overview table ── */
+        .overview-row:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════ -->
+<header id="main-header"
+        class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#" class="group flex items-center gap-3">
+            <span class="font-display text-2xl font-light tracking-[0.25em] text-ink-950
+                         group-hover:text-ink-600 transition-colors duration-300">s.a</span>
+            <span class="hidden sm:block text-[9px] tracking-[0.22em] text-ink-400 uppercase
+                         border-l border-ink-200 pl-3 font-sans">Content Studio</span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="#about"     class="text-[11px] tracking-[0.22em] text-ink-700 hover:text-ink-400
+                                        transition-colors duration-300 font-sans uppercase">About</a>
+            <a href="#services"  class="text-[11px] tracking-[0.22em] text-ink-700 hover:text-ink-400
+                                        transition-colors duration-300 font-sans uppercase">Services</a>
+            <a href="#strengths" class="text-[11px] tracking-[0.22em] text-ink-700 hover:text-ink-400
+                                        transition-colors duration-300 font-sans uppercase">Strengths</a>
+            <a href="#process"   class="text-[11px] tracking-[0.22em] text-ink-700 hover:text-ink-400
+                                        transition-colors duration-300 font-sans uppercase">Process</a>
+            <a href="#overview"  class="text-[11px] tracking-[0.22em] text-ink-700 hover:text-ink-400
+                                        transition-colors duration-300 font-sans uppercase">Overview</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="メニューを開く"
+                class="md:hidden flex flex-col justify-between h-[14px] w-6 focus:outline-none">
+            <span id="line1" class="w-full h-[1px] bg-ink-900 transition-all duration-300 origin-center"></span>
+            <span id="line2" class="w-full h-[1px] bg-ink-900 transition-all duration-300"></span>
+            <span id="line3" class="w-full h-[1px] bg-ink-900 transition-all duration-300 origin-center"></span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Nav Drawer -->
+<div id="mobile-menu"
+     class="fixed inset-0 z-40 flex flex-col justify-center items-center
+            bg-ink-950/97 backdrop-blur-lg
+            transform translate-x-full transition-transform duration-500 ease-in-out">
+    <nav class="flex flex-col items-center gap-10 text-center">
+        <a href="#about"     class="mobile-nav-link text-2xl tracking-[0.2em] text-ink-100/80 hover:text-white transition-colors font-sans uppercase">About</a>
+        <a href="#services"  class="mobile-nav-link text-2xl tracking-[0.2em] text-ink-100/80 hover:text-white transition-colors font-sans uppercase">Services</a>
+        <a href="#strengths" class="mobile-nav-link text-2xl tracking-[0.2em] text-ink-100/80 hover:text-white transition-colors font-sans uppercase">Strengths</a>
+        <a href="#process"   class="mobile-nav-link text-2xl tracking-[0.2em] text-ink-100/80 hover:text-white transition-colors font-sans uppercase">Process</a>
+        <a href="#overview"  class="mobile-nav-link text-2xl tracking-[0.2em] text-ink-100/80 hover:text-white transition-colors font-sans uppercase">Overview</a>
+    </nav>
+    <p class="absolute bottom-10 text-[10px] tracking-widest text-ink-600 uppercase">s.a Content Studio</p>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center overflow-hidden hero-bg noise">
+
+    <!-- Decorative large background letter -->
+    <div class="absolute right-0 bottom-0 select-none pointer-events-none overflow-hidden"
+         aria-hidden="true">
+        <span class="font-display text-[28vw] font-light leading-none text-ink-200/20
+                     tracking-tighter block pr-4 pb-0">s.a</span>
+    </div>
+
+    <!-- Subtle grid -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.025]"
+         style="background-image: linear-gradient(#1c1510 1px, transparent 1px),
+                                  linear-gradient(90deg, #1c1510 1px, transparent 1px);
+                background-size: 60px 60px;"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-28 pb-20 w-full
+                grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
+
+        <!-- Left: Text -->
+        <div class="lg:col-span-7 space-y-10 animate-fade-up">
+
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full
+                        bg-white/60 backdrop-blur-sm border border-ink-200/60 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-ink-500 animate-pulse"></span>
+                <span class="section-label text-ink-700">S.A Web Content Studio</span>
+            </div>
+
+            <!-- Headline -->
+            <div class="space-y-4">
+                <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl font-light
+                           leading-[1.1] tracking-wide text-ink-950">
+                    言葉を紡ぎ、<br>
+                    価値を繋ぐ。
+                </h1>
+                <p class="font-serif text-xl sm:text-2xl font-light text-ink-600 tracking-wide
+                          leading-relaxed">
+                    あなたの事業に、確かな熱量を。
+                </p>
+            </div>
+
+            <!-- Body -->
+            <p class="text-base sm:text-lg text-ink-700 leading-[2] font-light max-w-lg">
+                「s.a」は、代表の阿部祥子が手がけるウェブコンテンツ制作事業です。
+                単なる文章作成にとどまらず、事業主様の「想い」と「体温」を丁寧に言語化し、
+                読者の心を動かす高品質なコンテンツを設計・制作します。
+            </p>
+
+            <!-- CTA -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-2">
+                <a href="#services"
+                   class="group inline-flex items-center gap-3 px-8 py-4
+                          bg-ink-950 text-ink-50 text-[11px] tracking-[0.2em] uppercase
+                          rounded-none hover:bg-ink-700 transition-colors duration-300 shadow-lg">
+                    <span>サービスを見る</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 transition-transform duration-300
+                                                         group-hover:translate-x-1.5"></i>
+                </a>
+                <a href="#about"
+                   class="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase
+                          text-ink-700 hover:text-ink-500 transition-colors duration-300 border-b
+                          border-ink-300 hover:border-ink-500 pb-0.5">
+                    <span>s.a について</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right: Image -->
+        <div class="lg:col-span-5 relative animate-fade-up" style="animation-delay:0.25s;">
+            <div class="relative h-[480px] sm:h-[580px] overflow-hidden">
+                <!-- Frame decoration -->
+                <div class="absolute -top-3 -right-3 w-full h-full border border-ink-300/40 z-0"></div>
+                <div class="relative h-full overflow-hidden z-10">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=900"
+                         alt="Web Content Creation"
+                         class="w-full h-full object-cover animate-slow-zoom"
+                         onerror="this.src='https://placehold.co/800x1000/e2d9c6/4e3b26?text=s.a'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink-950/30 via-transparent to-transparent"></div>
+                </div>
+
+                <!-- Floating Mission Card -->
+                <div class="absolute bottom-6 left-6 right-6 z-20
+                            bg-white/90 backdrop-blur-md p-6
+                            border-l-2 border-ink-400 shadow-xl">
+                    <p class="section-label text-ink-500 mb-2">Our Mission</p>
+                    <p class="font-serif text-ink-900 text-sm sm:text-base leading-relaxed font-normal">
+                        「言葉」の力で事業のファンを増やし、<br>
+                        持続可能な成長への架け橋を築きます。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2
+                animate-fade-in opacity-0" style="animation-delay:1.5s; animation-fill-mode:forwards;">
+        <span class="section-label text-ink-400">Scroll</span>
+        <div class="w-[1px] h-12 bg-gradient-to-b from-ink-400 to-transparent"></div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════ -->
+<section id="about" class="py-28 sm:py-36 bg-white relative overflow-hidden">
+
+    <!-- Decorative circle -->
+    <div class="absolute -left-32 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full
+                bg-ink-100/40 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
+
+            <!-- Left -->
+            <div class="lg:col-span-6 space-y-8 reveal lg:sticky lg:top-32">
+                <span class="section-label text-ink-500">01 / Philosophy &amp; Profile</span>
+
+                <h2 class="font-display text-5xl sm:text-6xl font-light text-ink-950
+                           leading-[1.15] tracking-wide">
+                    ただ書くだけでは<br>
+                    ない。
+                </h2>
+
+                <div class="space-y-1">
+                    <span class="deco-line bg-ink-400"></span>
+                </div>
+
+                <p class="font-serif text-xl sm:text-2xl font-light text-ink-700 leading-relaxed">
+                    事業の「体温」を伝える
+                    コンテンツを。
+                </p>
+
+                <p class="text-ink-600 leading-[2] font-light text-sm sm:text-base">
+                    星の数ほどあるウェブコンテンツの中で、人々の心に残るのは「本物の熱量」を持った言葉です。
+                    「s.a」は、徹底的なヒアリングを通じて、あなた自身も気づいていなかったかもしれない
+                    「事業の本質的な価値」を引き出します。
+                </p>
+            </div>
+
+            <!-- Right -->
+            <div class="lg:col-span-6 space-y-8 reveal" style="transition-delay:0.2s;">
+
+                <!-- Concept Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="group p-8 bg-ink-50 border border-ink-100
+                                hover:border-ink-300 hover:shadow-lg
+                                transition-all duration-400 cursor-default">
+                        <div class="w-10 h-10 flex items-center justify-center
+                                    bg-ink-100 group-hover:bg-ink-200 transition-colors mb-6">
+                            <i data-lucide="message-square-quote" class="w-5 h-5 text-ink-700"></i>
+                        </div>
+                        <h3 class="font-serif text-base font-semibold text-ink-900 mb-3 leading-snug">
+                            共感を生み出す言葉選び
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-relaxed font-light">
+                            難解な専門用語を誰にでも伝わる優しい表現に翻訳し、
+                            読者が自発的に行動したくなるコンテンツを作ります。
+                        </p>
+                    </div>
+
+                    <div class="group p-8 bg-ink-50 border border-ink-100
+                                hover:border-ink-300 hover:shadow-lg
+                                transition-all duration-400 cursor-default">
+                        <div class="w-10 h-10 flex items-center justify-center
+                                    bg-ink-100 group-hover:bg-ink-200 transition-colors mb-6">
+                            <i data-lucide="target" class="w-5 h-5 text-ink-700"></i>
+                        </div>
+                        <h3 class="font-serif text-base font-semibold text-ink-900 mb-3 leading-snug">
+                            目的（KPI）に寄り添う設計
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-relaxed font-light">
+                            認知拡大、ブランディング、売上向上など、
+                            それぞれのビジネスゴールに直結するコンテンツ戦略を提案します。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Profile Card -->
+                <div class="relative p-10 bg-ink-950 overflow-hidden">
+                    <!-- Background pattern -->
+                    <div class="absolute inset-0 opacity-5 pointer-events-none"
+                         style="background-image: repeating-linear-gradient(
+                             45deg, #f8f6f1 0, #f8f6f1 1px, transparent 0, transparent 50%);
+                             background-size: 12px 12px;"></div>
+
+                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-end
+                                justify-between gap-8">
+                        <div class="space-y-3">
+                            <p class="section-label text-ink-400">Representative Profile</p>
+                            <h4 class="font-display text-4xl font-light text-white tracking-wide">
+                                阿部 祥子
+                            </h4>
+                            <p class="text-ink-400 text-xs tracking-widest font-sans">
+                                Sachiko Abe &nbsp;|&nbsp; ウェブコンテンツディレクター / ライター
+                            </p>
+                            <p class="text-ink-300 text-sm leading-[2] font-light max-w-md pt-2">
+                                埼玉県ふじみ野市を拠点に、全国のクライアントパートナーとして活動。
+                                企業の広報記事、採用コンテンツ、個人事業主のブランディングメディアなど、
+                                多様な分野で「想いをカタチにする」編集・執筆を推進しています。
+                            </p>
+                        </div>
+                        <div class="flex-shrink-0 w-16 h-16 border border-ink-600
+                                    flex items-center justify-center">
+                            <span class="font-display text-xl font-light tracking-widest text-ink-300">s.a</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════ -->
+<section id="services" class="py-28 sm:py-36 relative overflow-hidden"
+         style="background: linear-gradient(180deg, #f0ece0 0%, #f8f6f1 100%);">
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+        <!-- Header -->
+        <div class="max-w-2xl mb-20 reveal">
+            <span class="section-label text-ink-500 block mb-4">02 / Our Services</span>
+            <h2 class="font-display text-5xl sm:text-6xl font-light text-ink-950
+                       leading-[1.15] tracking-wide mb-6">
+                事業を加速させる<br>
+                ３つのサービス
+            </h2>
+            <p class="text-ink-600 font-light leading-[2] text-sm sm:text-base">
+                ウェブコンテンツ制作を通じて、クライアント様のデジタルプレゼンスを強固にし、<br>
+                見込み客との持続的な関係構築を支援します。
+            </p>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Service 1 -->
+            <div class="service-card group relative bg-white overflow-hidden
+                        border border-ink-100 hover:border-ink-200
+                        hover:shadow-2xl transition-all duration-500 flex flex-col reveal">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&q=80&w=700"
+                         alt="Web Writing"
+                         class="w-full h-full object-cover group-hover:scale-105
+                                transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/700x400/e2d9c6/4e3b26?text=Writing'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent"></div>
+                    <span class="absolute top-5 left-5 section-label text-white/90
+                                 bg-ink-950/70 backdrop-blur-sm px-3 py-1.5">Writing</span>
+                </div>
+                <div class="p-8 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-ink-900 mb-4 leading-snug">
+                            ウェブライティング &amp; コピー
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-[2] font-light mb-6">
+                            オウンドメディアのコラム記事、インタビュー（取材）記事、
+                            コーポレートサイトのメッセージなど、目的と読者ターゲット層に響く
+                            高品質な文章を執筆します。SEO対策を意識した構成設計もお任せください。
+                        </p>
+                    </div>
+                    <ul class="border-t border-ink-100 pt-6 space-y-3">
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            オウンドメディア記事執筆（SEO対策）
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            インタビュー・対談記事の取材・執筆
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            ランディングページ等のコピーライティング
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card group relative bg-white overflow-hidden
+                        border border-ink-100 hover:border-ink-200
+                        hover:shadow-2xl transition-all duration-500 flex flex-col reveal"
+                 style="transition-delay:0.1s;">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?auto=format&fit=crop&q=80&w=700"
+                         alt="Content Strategy"
+                         class="w-full h-full object-cover group-hover:scale-105
+                                transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/700x400/e2d9c6/4e3b26?text=Planning'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent"></div>
+                    <span class="absolute top-5 left-5 section-label text-white/90
+                                 bg-ink-950/70 backdrop-blur-sm px-3 py-1.5">Planning</span>
+                </div>
+                <div class="p-8 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-ink-900 mb-4 leading-snug">
+                            コンテンツ企画・構成設計
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-[2] font-light mb-6">
+                            「何を伝えるべきか」の軸を決めるフェーズです。市場調査、競合分析、
+                            ペルソナ（読者像）の明確化を行い、ウェブサイトやオウンドメディア全体の
+                            方向性を固めるための綿密な構成案をプランニングします。
+                        </p>
+                    </div>
+                    <ul class="border-t border-ink-100 pt-6 space-y-3">
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            ペルソナ設計 &amp; キーワード選定
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            記事構成案（プロット）の策定
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            コンテンツマーケティングの全体設計
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card group relative bg-white overflow-hidden
+                        border border-ink-100 hover:border-ink-200
+                        hover:shadow-2xl transition-all duration-500 flex flex-col reveal"
+                 style="transition-delay:0.2s;">
+                <div class="h-60 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=700"
+                         alt="Media Management"
+                         class="w-full h-full object-cover group-hover:scale-105
+                                transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/700x400/e2d9c6/4e3b26?text=Management'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink-950/40 to-transparent"></div>
+                    <span class="absolute top-5 left-5 section-label text-white/90
+                                 bg-ink-950/70 backdrop-blur-sm px-3 py-1.5">Management</span>
+                </div>
+                <div class="p-8 flex-grow flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-serif text-xl font-semibold text-ink-900 mb-4 leading-snug">
+                            メディア編集 &amp; 改善サポート
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-[2] font-light mb-6">
+                            作成したコンテンツの運用と改善を包括的にサポート。
+                            CMS（WordPress等）への登録や、公開後のアクセス解析・ヒートマップ分析に
+                            基づく文章のリライトなど、中長期的に成果を出し続ける仕組みを作ります。
+                        </p>
+                    </div>
+                    <ul class="border-t border-ink-100 pt-6 space-y-3">
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            CMS入稿 &amp; 記事フォーマット調整
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            既存コンテンツのリライト（品質改善）
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs text-ink-600 font-medium">
+                            <i data-lucide="check" class="w-3.5 h-3.5 text-ink-400 mt-0.5 flex-shrink-0"></i>
+                            継続的なオウンドメディア運用ディレクション
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     STRENGTHS
+════════════════════════════════════════════ -->
+<section id="strengths" class="py-28 sm:py-36 bg-white relative overflow-hidden">
+
+    <div class="absolute top-0 right-0 w-1/2 h-full pointer-events-none"
+         style="background: radial-gradient(ellipse at 80% 50%, #f0ece0 0%, transparent 70%);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-20 items-start">
+
+            <!-- Left Sticky -->
+            <div class="lg:col-span-6 lg:sticky lg:top-32 space-y-8 reveal">
+                <span class="section-label text-ink-500">03 / Strengths</span>
+                <h2 class="font-display text-5xl sm:text-6xl font-light text-ink-950
+                           leading-[1.15] tracking-wide">
+                    s.a が選ばれる、<br>
+                    3つの理由
+                </h2>
+                <p class="text-ink-600 font-light leading-[2] text-sm sm:text-base">
+                    個人事業主ならではの細やかな心配りと、
+                    ウェブコンテンツへの確かな知見で、
+                    お客様のビジネスに最適な解決策を提供します。
+                </p>
+                <div class="pt-4 hidden lg:block border-t border-ink-100 pt-6">
+                    <p class="section-label text-ink-400 mb-2">Quality Standard</p>
+                    <p class="font-display italic text-ink-700 text-lg font-light">
+                        "Clear, Honest,<br>and Strategic Content."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Items -->
+            <div class="lg:col-span-6 space-y-0 reveal" style="transition-delay:0.2s;">
+
+                <!-- Strength 1 -->
+                <div class="group relative border-t border-ink-100 py-10
+                            hover:bg-ink-50/50 transition-colors duration-300 px-6 -mx-6">
+                    <div class="flex items-start gap-5 sm:gap-6 relative z-10">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold text-ink-300 leading-none pt-1">01</span>
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink-900">
+                                想いを抽出する「傾聴力」と徹底取材
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-600 leading-[2] font-light">
+                                自社の製品やサービス、ご自身の想いについて、うまく言葉にできなくてもご安心ください。
+                                阿部祥子がじっくりとお話を伺い、強みや魅力を整理・言語化します。
+                                取材対象者様の本来の良さが引き立つインタビュー対談記事も得意としています。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strength 2 -->
+                <div class="group relative border-t border-ink-100 py-10
+                            hover:bg-ink-50/50 transition-colors duration-300 px-6 -mx-6">
+                    <div class="flex items-start gap-5 sm:gap-6 relative z-10">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold text-ink-300 leading-none pt-1">02</span>
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink-900">
+                                読者心理に基づいた「構成・動線設計」
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-600 leading-[2] font-light">
+                                単に読まれるだけでなく、読んだ後に読者がどのような感情になり、
+                                どう動くかを設計します。SEO観点を盛り込み検索エンジンで評価される
+                                記事構造を維持しながらも、人間が読んで純粋に「ためになる」「面白い」と
+                                感じる上質なコンテンツを担保します。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strength 3 -->
+                <div class="group relative border-t border-b border-ink-100 py-10
+                            hover:bg-ink-50/50 transition-colors duration-300 px-6 -mx-6">
+                    <div class="flex items-start gap-5 sm:gap-6 relative z-10">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold text-ink-300 leading-none pt-1">03</span>
+                        <div class="space-y-3">
+                            <h3 class="font-serif text-lg sm:text-xl font-semibold text-ink-900">
+                                顔の見える「一気通貫」の丁寧なサポート
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-600 leading-[2] font-light">
+                                代理店を介さないダイレクトなやり取りにより、スピーディーかつ柔軟な
+                                意思決定が可能です。企画から執筆、調整、校正、そして最終公開まで、
+                                代表の阿部祥子がすべての工程を責任を持って、伴走型で担当いたします。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════ -->
+<section id="process" class="py-28 sm:py-36 relative overflow-hidden"
+         style="background: linear-gradient(180deg, #1c1510 0%, #2e2010 100%);">
+
+    <!-- Subtle pattern -->
+    <div class="absolute inset-0 opacity-[0.04] pointer-events-none"
+         style="background-image: repeating-linear-gradient(
+             0deg, #f8f6f1 0, #f8f6f1 1px, transparent 0, transparent 40px),
+             repeating-linear-gradient(
+             90deg, #f8f6f1 0, #f8f6f1 1px, transparent 0, transparent 40px);"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative z-10">
+
+        <!-- Header -->
+        <div class="max-w-2xl mb-20 reveal">
+            <span class="section-label text-ink-400 block mb-4">04 / Work Flow</span>
+            <h2 class="font-display text-5xl sm:text-6xl font-light text-white
+                       leading-[1.15] tracking-wide mb-6">
+                制作の流れ
+            </h2>
+            <p class="text-ink-300 font-light leading-[2] text-sm sm:text-base">
+                ご依頼からご納品、その後の効果検証にいたるまで、<br>
+                お互いの納得度を高めながら一つひとつ丁寧に進めてまいります。
+            </p>
+        </div>
+
+        <!-- Steps -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+
+            <!-- Step 1 -->
+            <div class="group relative bg-white/5 border border-white/10
+                        hover:bg-white/10 hover:border-white/20
+                        transition-all duration-300 p-7 reveal">
+                <div class="font-display text-5xl font-light text-white/15 mb-6 leading-none">01</div>
+                <div class="w-8 h-8 flex items-center justify-center bg-ink-500/30 mb-5">
+                    <i data-lucide="mic" class="w-4 h-4 text-ink-300"></i>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-white mb-3">ヒアリング</h3>
+                <p class="text-xs text-ink-300 leading-relaxed font-light">
+                    事業の現状や課題、目指したい目標、ターゲット層について、
+                    リモート（Zoom等）または対面にてお伺いします。
+                </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="group relative bg-white/5 border border-white/10
+                        hover:bg-white/10 hover:border-white/20
+                        transition-all duration-300 p-7 reveal" style="transition-delay:0.1s;">
+                <div class="font-display text-5xl font-light text-white/15 mb-6 leading-none">02</div>
+                <div class="w-8 h-8 flex items-center justify-center bg-ink-500/30 mb-5">
+                    <i data-lucide="lightbulb" class="w-4 h-4 text-ink-300"></i>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-white mb-3">企画・ご提案</h3>
+                <p class="text-xs text-ink-300 leading-relaxed font-light">
+                    ヒアリングを元に、最適なコンテンツプラン、
+                    想定するキーワード、構成設計（アウトライン）をご提案・お見積もりいたします。
+                </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="group relative bg-white/5 border border-white/10
+                        hover:bg-white/10 hover:border-white/20
+                        transition-all duration-300 p-7 reveal" style="transition-delay:0.2s;">
+                <div class="font-display text-5xl font-light text-white/15 mb-6 leading-none">03</div>
+                <div class="w-8 h-8 flex items-center justify-center bg-ink-500/30 mb-5">
+                    <i data-lucide="pen-line" class="w-4 h-4 text-ink-300"></i>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-white mb-3">取材・執筆</h3>
+                <p class="text-xs text-ink-300 leading-relaxed font-light">
+                    構成案に合意いただいた後、必要に応じたインタビュー取材等を行い、
+                    実際の原稿（ウェブライティング）の制作に入ります。
+                </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="group relative bg-white/5 border border-white/10
+                        hover:bg-white/10 hover:border-white/20
+                        transition-all duration-300 p-7 reveal" style="transition-delay:0.3s;">
+                <div class="font-display text-5xl font-light text-white/15 mb-6 leading-none">04</div>
+                <div class="w-8 h-8 flex items-center justify-center bg-ink-500/30 mb-5">
+                    <i data-lucide="search-check" class="w-4 h-4 text-ink-300"></i>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-white mb-3">ご確認・推敲</h3>
+                <p class="text-xs text-ink-300 leading-relaxed font-light">
+                    仕上がった初稿をご確認いただき、トーン＆マナーや事実情報の微調整を行います。
+                    ２回程度の修正を経てブラッシュアップします。
+                </p>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="group relative bg-white/5 border border-white/10
+                        hover:bg-white/10 hover:border-white/20
+                        transition-all duration-300 p-7 reveal" style="transition-delay:0.4s;">
+                <div class="font-display text-5xl font-light text-white/15 mb-6 leading-none">05</div>
+                <div class="w-8 h-8 flex items-center justify-center bg-ink-500/30 mb-5">
+                    <i data-lucide="package-check" class="w-4 h-4 text-ink-300"></i>
+                </div>
+                <h3 class="font-serif text-base font-semibold text-white mb-3">納品・運用</h3>
+                <p class="text-xs text-ink-300 leading-relaxed font-light">
+                    最終原稿をご指定のフォーマット（テキスト、Word、CMS直接投稿など）で納品いたします。
+                    公開後の効果確認もサポート可能です。
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     OVERVIEW
+════════════════════════════════════════════ -->
+<section id="overview" class="py-28 sm:py-36 bg-white relative overflow-hidden">
+
+    <div class="absolute -right-20 top-1/3 w-80 h-80 rounded-full
+                bg-ink-100/30 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-5xl mx-auto px-6 lg:px-10 relative z-10">
+
+        <!-- Header -->
+        <div class="mb-16 reveal">
+            <span class="section-label text-ink-500 block mb-4">05 / Studio Overview</span>
+            <h2 class="font-display text-5xl sm:text-6xl font-light text-ink-950
+                       leading-[1.15] tracking-wide mb-4">
+                事業概要
+            </h2>
+            <p class="text-ink-600 font-light text-sm sm:text-base">
+                ウェブコンテンツ制作「s.a」の基本情報についてご紹介します。
+            </p>
+        </div>
+
+        <!-- Table -->
+        <div class="border border-ink-100 reveal" style="transition-delay:0.15s;">
+            <dl>
+                <div class="overview-row grid grid-cols-1 sm:grid-cols-4 border-b border-ink-100">
+                    <dt class="sm:col-span-1 px-8 py-6 bg-ink-50 font-serif text-sm
+                               font-semibold text-ink-900 flex items-center border-b sm:border-b-0
+                               sm:border-r border-ink-100">
+                        屋号
+                    </dt>
+                    <dd class="sm:col-span-3 px-8 py-6 text-ink-700 font-light text-sm leading-relaxed">
+                        s.a
+                    </dd>
+                </div>
+
+                <div class="overview-row grid grid-cols-1 sm:grid-cols-4 border-b border-ink-100">
+                    <dt class="sm:col-span-1 px-8 py-6 bg-ink-50 font-serif text-sm
+                               font-semibold text-ink-900 flex items-center border-b sm:border-b-0
+                               sm:border-r border-ink-100">
+                        代表者
+                    </dt>
+                    <dd class="sm:col-span-3 px-8 py-6 text-ink-700 font-light text-sm leading-relaxed">
+                        阿部 祥子（Sachiko Abe）
+                    </dd>
+                </div>
+
+                <div class="overview-row grid grid-cols-1 sm:grid-cols-4 border-b border-ink-100">
+                    <dt class="sm:col-span-1 px-8 py-6 bg-ink-50 font-serif text-sm
+                               font-semibold text-ink-900 flex items-center border-b sm:border-b-0
+                               sm:border-r border-ink-100">
+                        所在地
+                    </dt>
+                    <dd class="sm:col-span-3 px-8 py-6 text-ink-700 font-light text-sm leading-relaxed">
+                        〒356-0004 埼玉県ふじみ野市上福岡
+                        <span class="block text-xs text-ink-400 mt-1.5">
+                            ※正確な詳細住所はご契約時等にお伝えいたします。
+                        </span>
+                    </dd>
+                </div>
+
+                <div class="overview-row grid grid-cols-1 sm:grid-cols-4">
+                    <dt class="sm:col-span-1 px-8 py-6 bg-ink-50 font-serif text-sm
+                               font-semibold text-ink-900 flex items-start border-b sm:border-b-0
+                               sm:border-r border-ink-100 pt-7">
+                        事業内容
+                    </dt>
+                    <dd class="sm:col-span-3 px-8 py-6 text-ink-700 font-light text-sm leading-[2]">
+                        <ul class="space-y-1">
+                            <li>オウンドメディア・広報コラムのウェブライティング</li>
+                            <li>企業の採用広報コンテンツの編集・制作</li>
+                            <li>個人事業主のブランディング・コピーライティング支援</li>
+                            <li>SEOコンテンツの企画立案・編集・ディレクション</li>
+                            <li>ウェブサイト（CMS）等の入稿・運用・分析支援</li>
+                        </ul>
+                    </dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Closing Quote -->
+        <div class="mt-24 reveal" style="transition-delay:0.2s;">
+            <div class="relative border-t border-ink-200 pt-16 text-center">
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2
+                            w-10 h-10 bg-white flex items-center justify-center">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-ink-400"></i>
+                </div>
+                <blockquote class="font-display text-2xl sm:text-3xl lg:text-4xl font-light
+                                   text-ink-900 leading-[1.6] tracking-wide max-w-3xl mx-auto">
+                    「想いは、言葉によって価値になり、届く。」
+                </blockquote>
+                <p class="mt-6 text-ink-600 font-light text-sm sm:text-base leading-[2] max-w-lg mx-auto">
+                    私たちは、あなたの事業の一番の理解者であり、<br>
+                    強力な表現者でありたいと考えています。
+                </p>
+                <p class="mt-8 section-label text-ink-400">
+                    Web Content Production Studio — s.a
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-ink-950 py-14">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6
+                    border-b border-white/10 pb-10 mb-10">
+            <div class="flex items-center gap-3">
+                <span class="font-display text-2xl font-light tracking-[0.25em] text-white">s.a</span>
+                <span class="text-[9px] tracking-[0.22em] text-ink-500 uppercase
+                             border-l border-ink-700 pl-3 font-sans">Content Studio</span>
+            </div>
+            <nav class="flex items-center gap-8">
+                <a href="#about"     class="text-[10px] tracking-widest text-ink-500
+                                           hover:text-ink-300 transition-colors uppercase font-sans">About</a>
+                <a href="#services"  class="text-[10px] tracking-widest text-ink-500
+                                           hover:text-ink-300 transition-colors uppercase font-sans">Services</a>
+                <a href="#strengths" class="text-[10px] tracking-widest text-ink-500
+                                           hover:text-ink-300 transition-colors uppercase font-sans">Strengths</a>
+                <a href="#process"   class="text-[10px] tracking-widest text-ink-500
+                                           hover:text-ink-300 transition-colors uppercase font-sans">Process</a>
+                <a href="#overview"  class="text-[10px] tracking-widest text-ink-500
+                                           hover:text-ink-300 transition-colors uppercase font-sans">Overview</a>
+            </nav>
+        </div>
+        <p class="text-center text-[10px] tracking-widest text-ink-600 uppercase font-sans">
+            &copy; <span id="current-year"></span> s.a. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script>
+    // ── Lucide Icons ──
+    lucide.createIcons();
+
+    // ── Footer year ──
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // ── Scroll Reveal ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Header scroll style ──
+    const header = document.getElementById('main-header');
+    const updateHeader = () => {
+        if (window.scrollY > 60) {
+            header.style.background = 'rgba(248, 246, 241, 0.92)';
+            header.style.backdropFilter = 'blur(16px)';
+            header.style.borderBottom = '1px solid rgba(207, 192, 160, 0.3)';
+            header.style.boxShadow = '0 1px 20px rgba(28, 21, 16, 0.06)';
+        } else {
+            header.style.background = 'transparent';
+            header.style.backdropFilter = 'none';
+            header.style.borderBottom = '1px solid transparent';
+            header.style.boxShadow = 'none';
+        }
+    };
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // ── Mobile Menu ──
+    const menuBtn  = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const line1    = document.getElementById('line1');
+    const line2    = document.getElementById('line2');
+    const line3    = document.getElementById('line3');
+    let menuOpen   = false;
+
+    const toggleMenu = () => {
+        menuOpen = !menuOpen;
+        if (menuOpen) {
+            mobileMenu.classList.remove('translate-x-full');
+            line1.style.transform = 'rotate(45deg) translateY(6.5px)';
+            line2.style.opacity   = '0';
+            line3.style.transform = 'rotate(-45deg) translateY(-6.5px)';
+            document.body.style.overflow = 'hidden';
+        } else {
+            mobileMenu.classList.add('translate-x-full');
+            line1.style.transform = '';
+            line2.style.opacity   = '';
+            line3.style.transform = '';
+            document.body.style.overflow = '';
+        }
+    };
+
+    menuBtn.addEventListener('click', toggleMenu);
+    mobileMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => { if (menuOpen) toggleMenu(); });
+    });
+</script>
+</body>
+</html>
